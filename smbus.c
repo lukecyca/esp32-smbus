@@ -52,6 +52,7 @@
 #include "freertos/task.h"
 #include "esp_system.h"
 #include "esp_log.h"
+#include "esp_timer.h"
 
 #include "smbus.h"
 
@@ -340,7 +341,7 @@ esp_err_t smbus_read_block(const smbus_info_t * smbus_info, uint8_t command, uin
 {
     // Protocol: [S | ADDR | Wr | As | COMMAND | As | Sr | ADDR | Rd | As | LENs | A | DATA-1 | A | DATA-2 | A ... | DATA-LEN | N | P]
     esp_err_t err = ESP_FAIL;
-    
+
     if (_is_init(smbus_info) && data && len)
     {
         i2c_cmd_handle_t cmd = i2c_cmd_link_create();
